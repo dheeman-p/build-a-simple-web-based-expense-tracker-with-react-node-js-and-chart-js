@@ -43,21 +43,24 @@ function ExpenseForm({ onSubmit, isSaving }) {
     <form className="expense-form" onSubmit={handleSubmit}>
       {validationError && <div className="form-error" role="alert">{validationError}</div>}
 
-      <div className="inline-grid">
+      <div className="form-grid form-grid-two">
         <div className="form-row">
           <label htmlFor="amount">Amount</label>
-          <input
-            id="amount"
-            name="amount"
-            inputMode="decimal"
-            min="0.01"
-            step="0.01"
-            type="number"
-            value={form.amount}
-            onChange={handleChange}
-            placeholder="42.50"
-            required
-          />
+          <div className="input-shell amount-input">
+            <span aria-hidden="true">$</span>
+            <input
+              id="amount"
+              name="amount"
+              inputMode="decimal"
+              min="0.01"
+              step="0.01"
+              type="number"
+              value={form.amount}
+              onChange={handleChange}
+              placeholder="42.50"
+              required
+            />
+          </div>
         </div>
 
         <div className="form-row">
@@ -73,15 +76,15 @@ function ExpenseForm({ onSubmit, isSaving }) {
           name="description"
           value={form.description}
           onChange={handleChange}
-          placeholder="Coffee with client"
+          placeholder="e.g. Coffee with client"
           required
         />
       </div>
 
-      <div className="inline-grid">
+      <div className="form-grid form-grid-two">
         <div className="form-row">
           <label htmlFor="category">Category</label>
-          <input id="category" name="category" value={form.category} onChange={handleChange} placeholder="Meals" required />
+          <input id="category" name="category" value={form.category} onChange={handleChange} placeholder="e.g. Meals" required />
         </div>
 
         <div className="form-row">
@@ -97,7 +100,10 @@ function ExpenseForm({ onSubmit, isSaving }) {
         </div>
       </div>
 
-      <button type="submit" disabled={isSaving}>{isSaving ? 'Saving…' : 'Save expense'}</button>
+      <div className="submit-row">
+        <p>New entries refresh the dashboard immediately after saving.</p>
+        <button type="submit" disabled={isSaving}>{isSaving ? 'Saving…' : 'Save expense'}</button>
+      </div>
     </form>
   );
 }

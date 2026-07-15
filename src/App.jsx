@@ -3,6 +3,11 @@ import ExpenseForm from './components/ExpenseForm.jsx';
 import ExpenseList from './components/ExpenseList.jsx';
 import MonthlyTotalsChart from './components/MonthlyTotalsChart.jsx';
 
+const currencyFormatter = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+});
+
 async function fetchJson(url, options) {
   const response = await fetch(url, options);
   const payload = await response.json().catch(() => ({}));
@@ -63,31 +68,73 @@ function App() {
     }
   }
 
+  const totalTracked = expenses.reduce((sum, expense) => sum + Number(expense.amount || 0), 0);
+  const highestMonth = monthlyTotals.reduce((highest, total) => Math.max(highest, Number(total.total || 0)), 0);
+
   return (
     <main className="app-shell">
       <section className="hero">
-        <p className="eyebrow">Single-user local MVP</p>
-        <h1>Expense Tracker</h1>
-        <p>Record everyday spending and watch monthly totals update as you go.</p>
+        <div className="hero-content">
+          <p className="eyebrow">Single-user local MVP</p>
+          <h1>Expense Tracker</h1>
+          <p>Record everyday spending and watch monthly totals update as you go.</p>
+        </div>
+        <div className="hero-card" aria-label="Dashboard focus">
+          <span>Today’s focus</span>
+          <strong>Spend clearly</strong>
+          <p>Log purchases, spot patterns, and keep the month in view.</p>
+        </div>
       </section>
 
       {error && <div className="alert" role="alert">{error}</div>}
       {isLoading && <p className="status">Loading expenses…</p>}
 
+      <section className="summary-grid" aria-label="Expense summary">
+        <article className="summary-card">
+          <span>Total tracked</span>
+          <strong>{currencyFormatter.format(totalTracked)}</strong>
+          <p>Across {expenses.length} saved {expenses.length === 1 ? 'expense' : 'expenses'}</p>
+        </article>
+        <article className="summary-card">
+          <span>Months charted</span>
+          <strong>{monthlyTotals.length}</strong>
+          <p>{monthlyTotals.length ? 'Monthly trend is ready' : 'Add expenses to build a trend'}</p>
+        </article>
+        <article className="summary-card">
+          <span>Highest month</span>
+          <strong>{currencyFormatter.format(highestMonth)}</strong>
+          <p>Your largest monthly total so far</p>
+        </article>
+      </section>
+
       <div className="dashboard-grid">
-        <section className="panel">
-          <h2>Add expense</h2>
+        <section className="panel form-panel">
+          <div className="panel-header">
+            <p className="section-kicker">Quick capture</p>
+            <h2>Add expense</h2>
+            <p>Save a purchase with category and payment details.</p>
+          </div>
           <ExpenseForm onSubmit={handleCreateExpense} isSaving={isSaving} />
         </section>
 
         <section className="panel chart-panel">
-          <h2>Monthly trend</h2>
+          <div className="panel-header">
+            <p className="section-kicker">Spending pattern</p>
+            <h2>Monthly trend</h2>
+            <p>Compare total spend by month as your history grows.</p>
+          </div>
           <MonthlyTotalsChart monthlyTotals={monthlyTotals} />
         </section>
       </div>
 
-      <section className="panel">
-        <h2>Recent expenses</h2>
+      <section className="panel recent-panel">
+        <div className="panel-header panel-header-row">
+          <div>
+            <p className="section-kicker">Latest activity</p>
+            <h2>Recent expenses</h2>
+          </div>
+          <p>Review the most recent transactions in your tracker.</p>
+        </div>
         <ExpenseList expenses={expenses} />
       </section>
     </main>
