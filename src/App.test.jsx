@@ -77,7 +77,12 @@ describe('App', () => {
     render(<App />);
 
     expect(await screen.findByText('Coffee beans')).toBeInTheDocument();
-    expect(screen.getByText('$12.50')).toBeInTheDocument();
+    const expenseList = screen.getByRole('list', { name: /expense list/i });
+    expect(within(expenseList).getByText('$12.50')).toBeInTheDocument();
+    const summary = screen.getByLabelText(/expense summary/i);
+    expect(within(summary).getByText('Total tracked')).toBeInTheDocument();
+    expect(within(summary).getAllByText('$12.50')).toHaveLength(2);
+    expect(within(summary).getByText('Across 1 saved expense')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: /monthly trend/i })).toBeInTheDocument();
     expect(screen.getByTestId('mock-chart')).toHaveTextContent('Mar 2026');
     expect(screen.getByTestId('mock-chart')).toHaveTextContent('12.5');
