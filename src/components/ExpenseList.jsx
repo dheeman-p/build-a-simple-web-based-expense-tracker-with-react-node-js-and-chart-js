@@ -5,20 +5,23 @@ const currencyFormatter = new Intl.NumberFormat('en-US', {
 
 function ExpenseList({ expenses }) {
   if (!expenses.length) {
-    return <p className="empty-state">No expenses yet. Add one to start tracking your spending.</p>;
+    return <p className="text-gray-500">No expenses yet. Add one to start tracking your spending.</p>;
   }
 
   return (
-    <ul className="expense-list" aria-label="Expense list">
+    <ul className="grid list-none gap-3 p-0" aria-label="Expense list">
       {expenses.map((expense) => (
-        <li className="expense-item" key={expense.id}>
+        <li
+          className="flex flex-col gap-4 rounded-2xl border border-gray-200 p-4 sm:flex-row sm:items-center sm:justify-between"
+          key={expense.id}
+        >
           <div>
             <strong>{expense.description}</strong>
-            <div className="expense-meta">
+            <div className="mt-1 text-sm text-gray-500">
               {expense.date} · {expense.category} · {expense.paymentMethod}
             </div>
           </div>
-          <div className="expense-amount">{currencyFormatter.format(expense.amount)}</div>
+          <div className="whitespace-nowrap text-xl font-extrabold text-teal-700">{currencyFormatter.format(expense.amount)}</div>
         </li>
       ))}
     </ul>

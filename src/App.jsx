@@ -64,30 +64,34 @@ function App() {
   }
 
   return (
-    <main className="app-shell">
-      <section className="hero">
-        <p className="eyebrow">Single-user local MVP</p>
-        <h1>Expense Tracker</h1>
-        <p>Record everyday spending and watch monthly totals update as you go.</p>
+    <main className="mx-auto max-w-[1120px] p-4 md:p-8">
+      <section className="mb-6 rounded-3xl bg-gradient-to-br from-gray-900 to-blue-700 p-8 text-white">
+        <p className="m-0 text-xs font-extrabold uppercase tracking-[0.12em] text-blue-200">Single-user local MVP</p>
+        <h1 className="my-[0.35rem] text-[clamp(2.25rem,6vw,4rem)] font-bold leading-none">Expense Tracker</h1>
+        <p className="m-0 text-blue-50">Record everyday spending and watch monthly totals update as you go.</p>
       </section>
 
-      {error && <div className="alert" role="alert">{error}</div>}
-      {isLoading && <p className="status">Loading expenses…</p>}
+      {error && (
+        <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3.5 text-red-800" role="alert">
+          {error}
+        </div>
+      )}
+      {isLoading && <p className="text-gray-500">Loading expenses…</p>}
 
-      <div className="dashboard-grid">
-        <section className="panel">
-          <h2>Add expense</h2>
+      <div className="mb-5 grid gap-5 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <section className="rounded-[1.25rem] border border-gray-200 bg-white p-6 shadow-[0_18px_45px_rgb(15_23_42_/_0.08)]">
+          <h2 className="mb-5 text-2xl font-bold text-gray-900">Add expense</h2>
           <ExpenseForm onSubmit={handleCreateExpense} isSaving={isSaving} />
         </section>
 
-        <section className="panel chart-panel">
-          <h2>Monthly trend</h2>
+        <section className="min-h-[360px] rounded-[1.25rem] border border-gray-200 bg-white p-6 shadow-[0_18px_45px_rgb(15_23_42_/_0.08)]">
+          <h2 className="mb-5 text-2xl font-bold text-gray-900">Monthly trend</h2>
           <MonthlyTotalsChart monthlyTotals={monthlyTotals} />
         </section>
       </div>
 
-      <section className="panel">
-        <h2>Recent expenses</h2>
+      <section className="rounded-[1.25rem] border border-gray-200 bg-white p-6 shadow-[0_18px_45px_rgb(15_23_42_/_0.08)]">
+        <h2 className="mb-5 text-2xl font-bold text-gray-900">Recent expenses</h2>
         <ExpenseList expenses={expenses} />
       </section>
     </main>

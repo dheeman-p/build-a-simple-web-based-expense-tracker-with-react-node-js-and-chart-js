@@ -19,6 +19,8 @@ npm ci
 npm run dev
 ```
 
+`npm ci` installs the React/Vite toolchain plus Tailwind, PostCSS, and Autoprefixer for frontend styling.
+
 The combined dev command starts both processes:
 
 - API: http://localhost:3001
@@ -32,6 +34,11 @@ For production-style local usage:
 npm run build
 npm start
 ```
+
+## Frontend styling
+
+Tailwind is wired into Vite through `tailwind.config.js`, `postcss.config.js`, and the directives in `src/App.css`.
+Keep global styles in `src/App.css` limited to document-wide defaults, and prefer Tailwind utility classes in React JSX for new component styling.
 
 ## Tests
 

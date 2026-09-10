@@ -12,22 +12,25 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "sql.js": "1.14.1",
     "chart.js": "4.5.1",
     "cors": "2.8.6",
     "express": "5.2.1",
     "react": "19.2.7",
     "react-chartjs-2": "5.3.1",
-    "react-dom": "19.2.7"
+    "react-dom": "19.2.7",
+    "sql.js": "1.14.1"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "6.9.1",
     "@testing-library/react": "16.3.2",
     "@testing-library/user-event": "14.6.1",
     "@vitejs/plugin-react": "6.0.3",
+    "autoprefixer": "^10.5.5",
     "concurrently": "9.2.4",
     "jsdom": "29.1.1",
+    "postcss": "^8.5.28",
     "supertest": "7.2.2",
+    "tailwindcss": "^3.4.17",
     "vite": "8.1.4",
     "vitest": "4.1.10"
   }
