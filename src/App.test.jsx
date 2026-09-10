@@ -40,6 +40,14 @@ const refreshedTotals = [
   { month: '2026-04', total: 30 },
 ];
 
+function expectSummaryMetric(label, value) {
+  const summary = screen.getByRole('region', { name: /dashboard summary/i });
+  const card = within(summary).getByText(label).closest('.summary-card');
+
+  expect(card).not.toBeNull();
+  expect(within(card).getByText(value)).toBeInTheDocument();
+}
+
 function jsonResponse(body, ok = true, status = 200) {
   return Promise.resolve({
     ok,
@@ -73,11 +81,18 @@ afterEach(() => {
 });
 
 describe('App', () => {
-  it('loads expenses and monthly totals and renders the list and chart section', async () => {
+  it('loads expenses, monthly totals, summary cards, and the chart section', async () => {
     render(<App />);
 
     expect(await screen.findByText('Coffee beans')).toBeInTheDocument();
-    expect(screen.getByText('$12.50')).toBeInTheDocument();
+    const expenseList = screen.getByRole('list', { name: /expense list/i });
+    expect(within(expenseList).getByText('$12.50')).toBeInTheDocument();
+
+    expectSummaryMetric('Total spend', '$12.50');
+    expectSummaryMetric('Transactions', '1');
+    expectSummaryMetric('Average spend', '$12.50');
+    expectSummaryMetric('Top category', 'Groceries');
+
     expect(screen.getByRole('heading', { name: /monthly trend/i })).toBeInTheDocument();
     expect(screen.getByTestId('mock-chart')).toHaveTextContent('Mar 2026');
     expect(screen.getByTestId('mock-chart')).toHaveTextContent('12.5');
@@ -114,6 +129,10 @@ describe('App', () => {
     expect(await screen.findByText('Train pass')).toBeInTheDocument();
     const expenseList = screen.getByRole('list', { name: /expense list/i });
     expect(within(expenseList).getByText('$30.00')).toBeInTheDocument();
+    expectSummaryMetric('Total spend', '$42.50');
+    expectSummaryMetric('Transactions', '2');
+    expectSummaryMetric('Average spend', '$21.25');
+    expectSummaryMetric('Top category', 'Travel');
     expect(screen.getByTestId('mock-chart')).toHaveTextContent('Apr 2026');
     expect(screen.getByTestId('mock-chart')).toHaveTextContent('30');
   });

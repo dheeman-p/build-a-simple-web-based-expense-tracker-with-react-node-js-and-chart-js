@@ -12,10 +12,12 @@ function ExpenseList({ expenses }) {
     <ul className="expense-list" aria-label="Expense list">
       {expenses.map((expense) => (
         <li className="expense-item" key={expense.id}>
-          <div>
-            <strong>{expense.description}</strong>
-            <div className="expense-meta">
-              {expense.date} · {expense.category} · {expense.paymentMethod}
+          <div className="expense-content">
+            <strong className="expense-description">{expense.description}</strong>
+            <div className="expense-meta" aria-label="Expense details">
+              <span>{expense.date}</span>
+              <span className="meta-chip">{expense.category}</span>
+              <span className="meta-chip">{expense.paymentMethod}</span>
             </div>
           </div>
           <div className="expense-amount">{currencyFormatter.format(expense.amount)}</div>
