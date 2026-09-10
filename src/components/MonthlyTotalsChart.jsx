@@ -23,7 +23,7 @@ function formatMonth(month) {
 
 function MonthlyTotalsChart({ monthlyTotals }) {
   if (!monthlyTotals.length) {
-    return <p className="empty-state">No monthly totals yet. Saved expenses will appear here.</p>;
+    return <p className="text-gray-500">No monthly totals yet. Saved expenses will appear here.</p>;
   }
 
   const data = {
@@ -62,7 +62,7 @@ function MonthlyTotalsChart({ monthlyTotals }) {
   };
 
   return (
-    <div className="chart-wrapper" aria-label="Monthly spending chart">
+    <div className="min-h-[280px]" aria-label="Monthly spending chart">
       <Bar data={data} options={options} />
     </div>
   );
