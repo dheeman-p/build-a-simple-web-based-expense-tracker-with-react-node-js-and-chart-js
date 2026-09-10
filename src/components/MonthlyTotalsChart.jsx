@@ -32,8 +32,13 @@ function MonthlyTotalsChart({ monthlyTotals }) {
       {
         label: 'Monthly spending',
         data: monthlyTotals.map((total) => total.total),
-        backgroundColor: '#2563eb',
-        borderRadius: 8,
+        backgroundColor: '#14b8a6',
+        borderColor: '#0f766e',
+        borderWidth: 1,
+        borderRadius: 14,
+        borderSkipped: false,
+        hoverBackgroundColor: '#0f766e',
+        maxBarThickness: 56,
       },
     ],
   };
@@ -41,20 +46,62 @@ function MonthlyTotalsChart({ monthlyTotals }) {
   const options = {
     responsive: true,
     maintainAspectRatio: false,
+    interaction: {
+      intersect: false,
+      mode: 'index',
+    },
     plugins: {
       legend: {
         display: false,
       },
+      title: {
+        display: true,
+        text: 'Monthly spending totals',
+        align: 'start',
+        color: '#0f172a',
+        font: {
+          size: 16,
+          weight: '700',
+        },
+        padding: {
+          bottom: 18,
+        },
+      },
       tooltip: {
+        backgroundColor: '#0f172a',
+        borderColor: 'rgba(255, 255, 255, 0.12)',
+        borderWidth: 1,
+        displayColors: false,
+        padding: 12,
         callbacks: {
           label: (context) => currencyFormatter.format(context.parsed.y),
         },
       },
     },
     scales: {
+      x: {
+        grid: {
+          display: false,
+        },
+        ticks: {
+          color: '#64748b',
+          font: {
+            weight: '600',
+          },
+        },
+      },
       y: {
         beginAtZero: true,
+        border: {
+          display: false,
+        },
+        grid: {
+          color: 'rgba(148, 163, 184, 0.22)',
+          drawTicks: false,
+        },
         ticks: {
+          color: '#64748b',
+          padding: 10,
           callback: (value) => currencyFormatter.format(value),
         },
       },
